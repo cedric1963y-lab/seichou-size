@@ -4,7 +4,7 @@ struct HomeView: View {
     @EnvironmentObject var store: DataStore
     @EnvironmentObject var purchase: Purchase
     @State private var path: [UUID] = (Showcase.scene == "detail" || Showcase.scene == "brand" || Showcase.scene == "record") ? [Showcase.taroID] : []
-    @State private var editingChild: Child?
+    @State private var editingChild: Child? = Showcase.scene == "addchild" ? Child(name: "山田 花子", colorIndex: 1) : nil
     @State private var paywall = Showcase.scene == "unlock"
 
     var body: some View {
@@ -96,6 +96,10 @@ struct ChildDetailView: View {
         if let i = store.index(childID) {
             let c = store.children[i]
             List {
+                Section {
+                    SizeGuideCard(child: c) { addRecord() }
+                        .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+                }
                 Section {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         StatTile(title: "身長", icon: "ruler", value: c.latest(\.height).map { Fmt.n($0.0) + " cm" }, date: c.latest(\.height)?.1, color: Theme.color(0))

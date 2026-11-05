@@ -14,6 +14,7 @@
 		86720638714B9D69674F90EB /* HomeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B5AC206915A628DE99CDC5 /* HomeViews.swift */; };
 		923F9B4ACA24A5A82854E790 /* Ads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F97368A66D28BE9529955D /* Ads.swift */; };
 		A0739F4FE55475A3A5A0CF46 /* Purchase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86258236798FE60D95AE7F9B /* Purchase.swift */; };
+		A68E53F4C15F5A598898BCA6 /* GuideViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 545C11A4E1409073D649811C /* GuideViews.swift */; };
 		E32C117113943272F115398C /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 87458892D8B429AC954D5050 /* GoogleMobileAds */; };
 		E5153A63F621FA72AFB14B82 /* EditViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1DEE77B17DC55EB154D1BD /* EditViews.swift */; };
 		ED3E2C30B22D050D7DD9552A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDB1276D9DBA46CCA6CA712 /* Models.swift */; };
@@ -25,6 +26,7 @@
 		23103147543A9A062DB54AD1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		37C84DFDDC1CE836068151B1 /* Seichou.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Seichou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4EDB1276D9DBA46CCA6CA712 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		545C11A4E1409073D649811C /* GuideViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideViews.swift; sourceTree = "<group>"; };
 		59F97368A66D28BE9529955D /* Ads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ads.swift; sourceTree = "<group>"; };
 		603848C34F6980625EC131C0 /* Showcase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Showcase.swift; sourceTree = "<group>"; };
 		6F1B0B8F08309083D947860C /* OtherViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtherViews.swift; sourceTree = "<group>"; };
@@ -70,6 +72,7 @@
 			isa = PBXGroup;
 			children = (
 				DA1DEE77B17DC55EB154D1BD /* EditViews.swift */,
+				545C11A4E1409073D649811C /* GuideViews.swift */,
 				C5B5AC206915A628DE99CDC5 /* HomeViews.swift */,
 				6F1B0B8F08309083D947860C /* OtherViews.swift */,
 			);
@@ -198,6 +201,7 @@
 				923F9B4ACA24A5A82854E790 /* Ads.swift in Sources */,
 				769A584349EF031FEA4A05D0 /* DataStore.swift in Sources */,
 				E5153A63F621FA72AFB14B82 /* EditViews.swift in Sources */,
+				A68E53F4C15F5A598898BCA6 /* GuideViews.swift in Sources */,
 				86720638714B9D69674F90EB /* HomeViews.swift in Sources */,
 				ED3E2C30B22D050D7DD9552A /* Models.swift in Sources */,
 				1DE281F23475A70698F99881 /* OtherViews.swift in Sources */,
@@ -266,7 +270,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = AJ24KB4M4W;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -280,7 +284,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -348,7 +352,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = AJ24KB4M4W;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -368,7 +372,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

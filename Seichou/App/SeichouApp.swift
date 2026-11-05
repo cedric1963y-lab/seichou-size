@@ -29,6 +29,11 @@ enum Theme {
 
 struct ContentView: View {
     @State private var tab = Showcase.initialTab
+    @AppStorage("seichou.onboarded") private var onboarded = false
+    private var showOnboarding: Binding<Bool> {
+        Binding(get: { Showcase.onboardPage != nil || (Showcase.scene == nil && !onboarded) },
+                set: { if !$0 { onboarded = true } })
+    }
     var body: some View {
         VStack(spacing: 0) {
         TabView(selection: $tab) {
@@ -38,6 +43,9 @@ struct ContentView: View {
             SettingsView().tabItem { Label("設定", systemImage: "gearshape.fill") }.tag(3)
         }
         AdBanner()
+        }
+        .fullScreenCover(isPresented: showOnboarding) {
+            OnboardingView(startPage: Showcase.onboardPage ?? 0) { onboarded = true }
         }
     }
 }

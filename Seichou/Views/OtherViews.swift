@@ -211,6 +211,8 @@ struct PaywallView: View {
 
 struct SettingsView: View {
     @EnvironmentObject var purchase: Purchase
+    @AppStorage("seichou.onboarded") private var onboarded = false
+    @State private var measure = Showcase.scene == "measure"
     @State private var paywall = false
     var body: some View {
         NavigationStack {
@@ -221,16 +223,21 @@ struct SettingsView: View {
                     Button("購入を復元") { Task { await purchase.restore() } }
                     if let m = purchase.message { Text(m).font(.footnote).foregroundStyle(.secondary) }
                 }
+                Section("使い方") {
+                    NavigationLink { MeasureGuideView() } label: { Label("測り方ガイド", systemImage: "ruler") }
+                    Button { onboarded = false } label: { Label("はじめての案内をもう一度見る", systemImage: "sparkles") }
+                }
                 Section("このアプリについて") {
                     Link("サポート", destination: URL(string: "https://cedric1963y-lab.github.io/seichou-size/")!)
                     Link("プライバシーポリシー", destination: URL(string: "https://cedric1963y-lab.github.io/seichou-size/privacy.html")!)
                     Link("利用規約（EULA）", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     LabeledContent("バージョン", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
                 }
-                Section { Text("データはこのiPhoneの中だけに保存されます。アカウント登録や広告はありません。").font(.footnote).foregroundStyle(.secondary) }
+                Section { Text("データはこのiPhoneの中だけに保存されます。アカウント登録は不要です。").font(.footnote).foregroundStyle(.secondary) }
             }
             .navigationTitle("設定")
             .sheet(isPresented: $paywall) { PaywallView() }
+            .sheet(isPresented: $measure) { NavigationStack { MeasureGuideView().toolbar { Button("閉じる") { measure = false } } } }
         }
     }
 }

@@ -14,11 +14,22 @@ struct ChildEditView: View {
                     DatePicker("誕生日", selection: Binding(get: { child.birthday ?? .now }, set: { child.birthday = $0 }), in: ...Date.now, displayedComponents: .date)
                         .environment(\.locale, Locale(identifier: "ja_JP"))
                 }
-                Picker("色", selection: $child.colorIndex) {
-                    ForEach(0..<Theme.childColors.count, id: \.self) { i in
-                        Image(systemName: "circle.fill").foregroundStyle(Theme.color(i)).tag(i)
+                HStack {
+                    Text("色")
+                    Spacer()
+                    HStack(spacing: 14) {
+                        ForEach(0..<Theme.childColors.count, id: \.self) { i in
+                            Button { child.colorIndex = i } label: {
+                                Circle().fill(Theme.color(i).gradient).frame(width: 32, height: 32)
+                                    .overlay { if child.colorIndex == i { Image(systemName: "checkmark").font(.subheadline.bold()).foregroundStyle(.white) } }
+                                    .overlay { if child.colorIndex == i { Circle().stroke(Theme.color(i), lineWidth: 2).padding(-4) } }
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("色\(i + 1)")
+                            .accessibilityAddTraits(child.colorIndex == i ? .isSelected : [])
+                        }
                     }
-                }.pickerStyle(.segmented)
+                }
             }
             .navigationTitle(store.index(child.id) == nil ? "子どもを追加" : "子どもを編集")
             .navigationBarTitleDisplayMode(.inline)
